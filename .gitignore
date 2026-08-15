@@ -1,0 +1,16 @@
+# Secrets — never commit
+firmware/src/secrets.h
+service/.env
+
+# PlatformIO
+.pio/
+.vscode/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
