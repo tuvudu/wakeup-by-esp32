@@ -1,0 +1,11 @@
+services:
+  wake-service:
+    build: .
+    container_name: wake-service
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Bound to the LXC's own interfaces. Tailscale terminates TLS in front of
+      # this via `tailscale serve`, so the port is never published beyond the
+      # container host.
+      - "8000:8000"

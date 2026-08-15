@@ -6,11 +6,8 @@ service/.env
 .pio/
 .vscode/
 
-# Python
-__pycache__/
-*.py[cod]
-.venv/
-.pytest_cache/
+# Node
+node_modules/
 
 # macOS
 .DS_Store

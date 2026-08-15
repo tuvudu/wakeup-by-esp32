@@ -15,7 +15,7 @@ the entire trick.
   ┌───────────────────────────────────┐
   │ Proxmox LXC "wakeup-api"          │
   │   tailscaled  ── tailscale serve  │  ← TLS terminates here
-  │   FastAPI: auth, rate limit, log  │
+  │   Express in Docker: auth, limit  │
   └───────────────┬───────────────────┘
                   │ LAN  POST http://192.168.x.x/trigger
                   │      X-Device-Key: <shared>
@@ -38,7 +38,7 @@ it. The LXC is the only tailnet-facing component.
 
 ```
 firmware/   PlatformIO project — BLE keyboard + WiFi + HTTP
-service/    FastAPI app — the tailnet-facing API
+service/    Node/Express app — the tailnet-facing API, runs in Docker
 openspec/   specs and change proposals
 ```
 
@@ -93,20 +93,25 @@ with no network involved and is the fastest way to isolate a failure later.
 
 ### 4. Service
 
+Runs in Docker on the Proxmox LXC.
+
 ```bash
 cd service
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 cp .env.example .env      # fill in keys and the ESP32 address
-.venv/bin/uvicorn app:app --host 0.0.0.0 --port 8000
+docker compose up -d
 ```
 
 `WAKE_DEVICE_KEY` must match `DEVICE_KEY` in the firmware.
 
-Tests run with no hardware present:
+**Docker inside an LXC** needs nesting enabled on the container — in Proxmox,
+Options → Features → *Nesting*. Without it the daemon will not start.
+
+Locally, without Docker:
 
 ```bash
-.venv/bin/pip install -r requirements-dev.txt
-.venv/bin/python -m pytest tests/
+npm install
+npm test              # 12 tests, no hardware needed
+npm start
 ```
 
 ## API
