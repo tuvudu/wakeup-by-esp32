@@ -49,6 +49,7 @@ static String statusJson() {
 
   json += "\"wifi\":{";
   json += "\"connected\":" + String(WiFi.status() == WL_CONNECTED ? "true" : "false");
+  json += ",\"mac\":\"" + WiFi.macAddress() + "\"";
   json += ",\"ip\":\"" + WiFi.localIP().toString() + "\"";
   json += ",\"rssi\":" + String(WiFi.RSSI());
   json += "},";
