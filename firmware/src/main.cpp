@@ -31,6 +31,32 @@ static bool bleBonded() {
   return esp_ble_get_bond_device_num() > 0;
 }
 
+// Forgets every bonded host. macOS must also be told to forget the device —
+// a bond is two-sided, and clearing only one end leaves the Mac refusing to
+// re-pair with what it still thinks is a known device.
+static void clearBonds() {
+  int count = esp_ble_get_bond_device_num();
+  if (count <= 0) {
+    Serial.println("[ble] no bonds stored");
+    return;
+  }
+
+  esp_ble_bond_dev_t *devices = (esp_ble_bond_dev_t *)malloc(sizeof(esp_ble_bond_dev_t) * count);
+  if (devices == nullptr) {
+    Serial.println("[ble] out of memory reading bond list");
+    return;
+  }
+
+  esp_ble_get_bond_device_list(&count, devices);
+  for (int i = 0; i < count; i++) {
+    esp_ble_remove_bond_device(devices[i].bd_addr);
+  }
+  free(devices);
+
+  Serial.printf("[ble] removed %d bond(s)\n", count);
+  Serial.println("[ble] now forget \"" BLE_DEVICE_NAME "\" in macOS Bluetooth settings, then pair again");
+}
+
 // Emits the configured keystroke. Returns false when there is no BLE
 // connection to deliver it over — the caller must not report success.
 static bool sendWakeKey() {
@@ -126,8 +152,10 @@ static void handleSerialCommand() {
     }
   } else if (line == "status") {
     Serial.println(statusJson());
+  } else if (line == "unpair") {
+    clearBonds();
   } else if (line.length() > 0) {
-    Serial.println("[serial] commands: wake | status");
+    Serial.println("[serial] commands: wake | status | unpair");
   }
 }
 
@@ -150,7 +178,7 @@ void setup() {
   server.begin();
   Serial.printf("[http] listening on port %d\n", HTTP_PORT);
 
-  Serial.println("[serial] commands: wake | status");
+  Serial.println("[serial] commands: wake | status | unpair");
 }
 
 void loop() {

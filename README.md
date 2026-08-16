@@ -98,8 +98,13 @@ With the serial monitor open:
 
 ```
 wake      → emits the configured keystroke
-status    → prints WiFi / BLE / uptime as JSON
+status    → prints WiFi / BLE / MAC / uptime as JSON
+unpair    → forgets all BLE bonds, so you can pair fresh
 ```
+
+`unpair` clears only the ESP32's side. A bond is two-sided — also remove the
+device in macOS Bluetooth settings, or the Mac will refuse to re-pair with what
+it still considers a known device.
 
 Sleep the Mac, type `wake`, watch it come back. This proves the Bluetooth half
 with no network involved and is the fastest way to isolate a failure later.
