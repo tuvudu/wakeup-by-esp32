@@ -82,7 +82,7 @@ later doesn't mean re-flashing.
 
 ### 2. Pairing
 
-1. Power the ESP32. It advertises as **ESP32 Wake Key**.
+1. Power the ESP32. It advertises as **JayJay Wakeup**.
 2. On the Mac: System Settings → Bluetooth → connect to it.
 3. Confirm with `status` on the serial console — `ble.bonded` and
    `ble.connected` should both be true.

@@ -4,7 +4,7 @@
 #include <BleKeyboard.h>
 
 // Shown in the macOS Bluetooth device list during pairing.
-#define BLE_DEVICE_NAME "ESP32 Wake Key"
+#define BLE_DEVICE_NAME "JayJay Wakeup"
 #define BLE_MANUFACTURER "wake-up-by-esp32"
 
 // The key emitted to wake the Mac.
