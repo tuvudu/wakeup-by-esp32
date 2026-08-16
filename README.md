@@ -67,6 +67,19 @@ pio device monitor -d firmware
 
 `secrets.h` is gitignored. Generate the device key with `openssl rand -hex 32`.
 
+On boot the device prints its station MAC and, once associated, its IP:
+
+```
+[wifi] MAC 24:6f:28:ab:cd:ef
+[wifi] connected, IP 192.168.1.87
+```
+
+Use that MAC for a DHCP reservation on the router. If you would rather the
+device not depend on the router at all, set `USE_STATIC_IP 1` in
+`firmware/src/config.h` and fill in the address, gateway, subnet, and DNS. A
+reservation is usually the better choice — one source of truth, and changing it
+later doesn't mean re-flashing.
+
 ### 2. Pairing
 
 1. Power the ESP32. It advertises as **ESP32 Wake Key**.

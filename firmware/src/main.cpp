@@ -96,6 +96,17 @@ static void handleStatus() {
 static void connectWifi() {
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
+
+  // The station MAC — what a router DHCP reservation needs.
+  Serial.printf("[wifi] MAC %s\n", WiFi.macAddress().c_str());
+
+#if USE_STATIC_IP
+  if (!WiFi.config(IPAddress(STATIC_IP), IPAddress(STATIC_GATEWAY), IPAddress(STATIC_SUBNET),
+                   IPAddress(STATIC_DNS))) {
+    Serial.println("[wifi] static IP config rejected, falling back to DHCP");
+  }
+#endif
+
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
   Serial.printf("[wifi] connecting to %s\n", WIFI_SSID);
 }
